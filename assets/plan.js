@@ -61,7 +61,7 @@
       const [bx,by,bw,bh]=z.box,cy=by+bh/2;
       const c0=CFIRST[n],cl=z.courts.length>1?'courts '+c0+' to '+(c0+z.courts.length-1):'court '+c0;
       s+=`<g ${attrs('z'+n,'Zone '+n+', '+cl+', '+z.desc.join(', '))}><rect class="zbox" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="3"/>`;
-      z.courts.forEach((c,i)=>{s+=court(...c,o.flat);if(o.flat)s+=`<text class="cnum" x="${c[0]+11}" y="${c[1]+16}">Ct ${c0+i}</text>`;});
+      z.courts.forEach((c,i)=>{s+=court(...c,o.flat);if(o.flat)s+=`<text class="cnum" x="${c[0]+18}" y="${c[1]+16}">Ct ${c0+i}</text>`;});
       if(o.flat)s+=`<text class="znum" x="${bx+bw/2}" y="${cy+2}">${n}</text>`+z.desc.map((t,i)=>`<text class="zdesc" x="${bx+bw/2}" y="${cy+20+i*13}">${esc(t)}</text>`).join('');
       s+=`<rect class="hit" x="${bx}" y="${by}" width="${bw}" height="${bh}"/></g>`;
     }
