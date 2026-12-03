@@ -20,6 +20,7 @@
     {id:'studio1',x:533,y:304,w:71,h:103,label:['Studio 1']},
   ];
   const MEZZ={x:387,y:510,w:47,h:96}; /* raised deck against the south wall, between zones 4 and 6, about one court long */
+  const CFIRST={1:1,2:3,3:5,4:7,5:9,6:11,7:13}; /* real court numbers: zone 1 = courts 1-2 (top, bottom) ... zone 5 left to right, zone 7 = 13-15 top to bottom */
   const HW=['Hardwood courts','2 volleyball or 1 basketball'];
   const ZONES={
     1:{box:[22,195,172,199],courts:[[36,209,144,84],[36,303,144,84]],desc:HW},
@@ -58,8 +59,9 @@
     if(o.flat)s+=`<text class="lbl" x="520" y="21">Parking lot</text><text class="lbl-s" x="408" y="50">Main entrance</text>`;
     for(const [n,z] of Object.entries(ZONES)){
       const [bx,by,bw,bh]=z.box,cy=by+bh/2;
-      s+=`<g ${attrs('z'+n,'Zone '+n+', '+z.desc.join(', '))}><rect class="zbox" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="3"/>`;
-      z.courts.forEach(c=>s+=court(...c,o.flat));
+      const c0=CFIRST[n],cl=z.courts.length>1?'courts '+c0+' to '+(c0+z.courts.length-1):'court '+c0;
+      s+=`<g ${attrs('z'+n,'Zone '+n+', '+cl+', '+z.desc.join(', '))}><rect class="zbox" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="3"/>`;
+      z.courts.forEach((c,i)=>{s+=court(...c,o.flat);if(o.flat)s+=`<text class="cnum" x="${c[0]+11}" y="${c[1]+16}">Ct ${c0+i}</text>`;});
       if(o.flat)s+=`<text class="znum" x="${bx+bw/2}" y="${cy+2}">${n}</text>`+z.desc.map((t,i)=>`<text class="zdesc" x="${bx+bw/2}" y="${cy+20+i*13}">${esc(t)}</text>`).join('');
       s+=`<rect class="hit" x="${bx}" y="${by}" width="${bw}" height="${bh}"/></g>`;
     }
