@@ -1,22 +1,23 @@
 # AFH — FieldhouseUSA Aurora
 
-Static site for aurorafieldhouseusa.com. One page, no build step, no dependencies beyond Google Fonts.
+Static site for aurorafieldhouseusa.com (live). Six pages, no build step, no dependencies beyond Google Fonts.
 
 | | |
 |---|---|
 | **Branch** | `v3` (this build) · `main` holds the retired v2.0 draft (tag `v2.0-legacy`) · tag `v3.0-whiteboard` is the first scrolling draft, now `site.html` |
-| **Live demo** | https://10xequity.github.io/afh/ (GitHub Pages from `v3`) |
-| **Status** | Demo for owner review. Not yet on the live domain. |
+| **Live site** | https://aurorafieldhouseusa.com/ (GitHub Pages from `v3`, custom domain). The old `10xequity.github.io/afh/` address redirects to it. |
+| **Status** | Live on aurorafieldhouseusa.com. Every push to `v3` goes live within minutes, so work on a branch and fast-forward `v3` when checked. |
 
 ## What it is (v5)
 
-Five static pages that share one stylesheet and one script. No build step.
+Six static pages (home, tour, tournaments, activities, studios, events) that share one stylesheet and one script. No build step.
 
 - `index.html`: home. Two banners (facility rules, drop-in volleyball), a hero with an animated black court that cycles volleyball, basketball, futsal, training, yoga and dance, three offer cards (Special events, Tournaments, Find an activity), the map with ten tour stops, the full facility rules, questions, and the sponsors section.
 - `tour.html`: the tour. Ten set stops, each with a photo gallery and the businesses based there. Map loads flat; 3D (room boxes, standing nets, raised mezzanine) is built on demand. `assets/fieldhouse-3d-map.pdf` is the downloadable 3D map.
 - `tournaments.html`: what we host and how booking works (6 to 8 months out, 30% deposit, paid in full 30 days before). **Draft copy, owner to confirm.**
 - `activities.html`: "Find an activity" and the Service Operator Partners list, grouped by category.
 - `studios.html`: placeholder home for Dance-Den (`#dance-den`) and Yoga-Den (`#yoga-den`) until their own sites exist.
+- `events.html`: parties and private events: packages, prices and the party request form.
 - `site.html`: redirect to `index.html` (old address of the scrolling page).
 
 Page text is plain HTML on purpose: search engines and AI crawlers read it without running JavaScript.
@@ -46,7 +47,7 @@ Serve over HTTP (`python -m http.server`); the tour fetches `data/zones.json`.
 
 ## v5.2 changes (2026-11-19)
 
-Audit fixes. Still no phone number anywhere (owner decision in v5.1). Every page carries its name, address and email in a plain-HTML `<footer>`; `site.js` reuses that address when it builds the full footer. Home title and H1 say Aurora; venue JSON-LD (email, logo, no `sameAs`) is on every indexable page. Share image is `assets/og-image.jpg` (1200×630, centre crop of the panorama). `favicon.ico` and `apple-touch-icon.png` are drawn from `favicon.svg`. Studio ids now match their names: `#/s/studio1` is the small room (Studio 1), `#/s/studio2` the large one (Studio 2). A plain Contact link opens the form on "Something else". `sitemap.xml` `lastmod` is each page's last commit date.
+Audit fixes. No phone number at the time (owner decision in v5.1; since reversed: the phone, 720-773-4776, is now in every page's venue data and footer, and on `404.html`, `llms.txt` and `data/zones.json`). Every page carries its name, address and email in a plain-HTML `<footer>`; `site.js` reuses that address when it builds the full footer. Home title and H1 say Aurora; venue JSON-LD (email, logo, no `sameAs`) is on every indexable page. Share image is `assets/og-image.jpg` (1200×630, centre crop of the panorama). `favicon.ico` and `apple-touch-icon.png` are drawn from `favicon.svg`. Studio ids now match their names: `#/s/studio1` is the small room (Studio 1), `#/s/studio2` the large one (Studio 2). A plain Contact link opens the form on "Something else". `sitemap.xml` `lastmod` is each page's last commit date.
 
 ## v5.1 changes (2026-11-16)
 
@@ -100,4 +101,4 @@ The contact panel picks a request type and opens the visitor's email app address
 
 ## Deploy
 
-GitHub Pages from `v3`, root. Cloudflare in front once the domain moves off Wix.
+GitHub Pages from `v3`, root, served on aurorafieldhouseusa.com (`CNAME`). Cloudflare in front once the domain moves off Wix.
