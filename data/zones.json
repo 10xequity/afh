@@ -263,8 +263,8 @@
    ]
   },
   {
-   "id": "studio1",
-   "name": "Studio 1",
+   "id": "studio2",
+   "name": "Studio 2",
    "tag": "Studio",
    "courts": null,
    "blurb": "The smaller studio beside the bar, for small classes, team recovery, private sessions and seated group meals.",
@@ -291,8 +291,8 @@
    ]
   },
   {
-   "id": "studio2",
-   "name": "Studio 2",
+   "id": "studio1",
+   "name": "Studio 1",
    "tag": "Studio",
    "courts": null,
    "blurb": "The larger studio, used for yoga, mobility and team conditioning.",

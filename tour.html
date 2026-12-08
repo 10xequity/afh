@@ -178,7 +178,7 @@ document.addEventListener('keydown',e=>{
   const n=ORDER[ORDER.indexOf(cur)+(e.key==='ArrowRight'?1:-1)];if(n){e.preventDefault();select(n);}
 });
 /* links: #/s/<stop>. Older links (#/a/<area>) still land on the nearest stop. */
-const OLD={office:'entrance',z1:'hall13',z2:'hall13',z3:'hall13',z4:'hall13',z6:'court6',z7:'court7',danceden:'studio2',yogaden:'studio1'}; /* studio ids now match their names: studio1 is the small room, studio2 the large one */
+const OLD={office:'entrance',z1:'hall13',z2:'hall13',z3:'hall13',z4:'hall13',z6:'court6',z7:'court7',danceden:'studio1',yogaden:'studio2'}; /* studio ids match their names: studio1 is the large room, studio2 the small one beside the bar */
 function go(push){const m=location.hash.match(/^#\/(s|a|z)\/([\w-]+)$/);
   if(m&&m[1]==='z'){cur=cur||ORDER[0];zone(m[2],{push});return;}
   select(!m?ORDER[0]:m[1]==='s'?m[2]:(OLD[m[2]]||m[2]),{push});}

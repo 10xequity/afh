@@ -14,10 +14,10 @@
     {id:'admin2',x:486,y:158,w:213,h:59,label:['Admin']},
     {id:'storage',x:703,y:158,w:80,h:59,label:['Storage /','Dock']},
     {id:'socialden',x:438,y:221,w:91,h:116,label:['Social','Den']},
-    {id:'studio2',x:533,y:221,w:166,h:79,label:['Studio 2']},
+    {id:'studio1',x:533,y:221,w:166,h:79,label:['Studio 1']},
     {id:'rest2',x:703,y:221,w:80,h:79,label:['Restroom','2']},
     {id:'odaup',x:438,y:341,w:91,h:66,label:['Bar /','Kitchen']},
-    {id:'studio1',x:533,y:304,w:71,h:103,label:['Studio 1']},
+    {id:'studio2',x:533,y:304,w:71,h:103,label:['Studio 2']},
   ];
   const MEZZ={x:387,y:510,w:47,h:96}; /* raised deck against the south wall, between zones 4 and 6, about one court long */
   const CFIRST={1:1,2:3,3:5,4:7,5:9,6:11,7:13}; /* real court numbers: zone 1 = courts 1-2 (top, bottom) ... zone 5 left to right, zone 7 = 13-15 top to bottom */
@@ -38,8 +38,8 @@
     {id:'hall13',pin:[196,295],on:['z1','z3']},
     {id:'socialden',pin:[512,240],on:['socialden']},
     {id:'odaup',pin:[453,357],on:['odaup']},
-    {id:'studio1',pin:[568,326],on:['studio1']},
-    {id:'studio2',pin:[682,238],on:['studio2']},
+    {id:'studio1',pin:[682,238],on:['studio1']},
+    {id:'studio2',pin:[568,326],on:['studio2']},
     {id:'mezz',pin:[410,529],on:['mezzdeck']},
     {id:'court6',pin:[521,468],on:['z6']},
     {id:'court7',pin:[700,366],on:['z7']}
