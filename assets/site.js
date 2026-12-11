@@ -59,6 +59,8 @@ document.body.insertAdjacentHTML('beforeend',`
     <div class="f2"><label>Name <input name="name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
     <div class="f2"><label>Phone<input name="phone" type="tel" required autocomplete="tel"></label><label>Organization or team<input name="org" autocomplete="organization"></label></div>
     <fieldset id="evx"><legend>About your request <span class="req">(all required)</span></legend>
+      <label>Who is booking?<select name="who" id="who" required><option value="">Choose</option>${opt(['A team, club, company or group','An individual, not a group'])}</select></label>
+      <p class="hint" id="who-h" hidden>We do not rent courts to individuals. You are welcome to send the request and we will reply, but the quickest way to play is drop-in. Groups can book courts here.</p>
       <div class="f2"><label>Type of sport or event<select name="kind" required><option value="">Choose</option>${opt(['Volleyball','Basketball','Pickleball','Futsal','Tournament','League or team practice','Camp or clinic','Birthday party','Graduation party','Celebration or private party','Cultural or community event','Corporate event','Gala or fundraiser','Expo or trade show','Film or photo shoot','Other'])}</select></label>
         <label id="ko" hidden>Describe your sport or event<input name="kindx" required disabled></label>
         <label>How many participants?<input name="guests" type="number" min="1" inputmode="numeric" required></label></div>
@@ -98,6 +100,7 @@ function syncType(){const v=type.value,on=BOOK.includes(v),ev=v==='event'||v==='
   evx.hidden=!on;evx.disabled=!on;evx2.hidden=!ev;evx2.disabled=!ev;
   const ko=$('#ko'),kx=ko.querySelector('input'),other=on&&$('#inq').elements.kind.value==='Other';ko.hidden=!other;kx.disabled=!other;
   det.required=on;$('#det-l').textContent=on?'Specific details of event':'Your question';}
+$('#who').addEventListener('change',e=>{$('#who-h').hidden=e.target.value!=='An individual, not a group';});
 type.addEventListener('change',syncType);$('#inq').elements.kind.addEventListener('change',syncType);
 function openAsk(t,fill){if(menu.open)menu.close();if(t&&INQ.some(i=>i[0]===t))type.value=t;syncType();
   if(fill){for(const [k,v] of Object.entries(fill)){const el=$('#inq').elements[k];if(el&&!(el instanceof RadioNodeList))el.value=v;}syncType();}
@@ -109,7 +112,7 @@ document.addEventListener('click',e=>{
   /* downloads ask first */
   const d=e.target.closest('a[data-dl]');if(d&&!confirm('Download "'+d.dataset.dl+'" (PDF) to your device?'))e.preventDefault();
 });
-const LABEL={org:'Organization',kind:'Sport or event',kindx:'Sport or event (other)',guests:'Participants',ages:'For',date:'First choice date',date2:'Backup date',start:'Start (with setup)',end:'End (with teardown)',teams:'Teams',
+const LABEL={org:'Organization',who:'Booking as',kind:'Sport or event',kindx:'Sport or event (other)',guests:'Participants',ages:'For',date:'First choice date',date2:'Backup date',start:'Start (with setup)',end:'End (with teardown)',teams:'Teams',
   spaces:'Space',food:'Food and drink',budget:'Total budget (USD)',coi:'Insurance coverage',flex:'Date flexible',setup:'Setup',details:'Specific details of event'};
 function mailRequest(t,get,more){
   const label=INQ.find(i=>i[0]===t)[1],rows=[`Request: ${label}`,`Name: ${get('name')}`,`Email: ${get('email')}`,`Phone: ${get('phone')}`];
